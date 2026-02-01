@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🧨 2026南部四日遊 🧨</title>
+<style>
+    :root {
+        --day1-bg: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        --day2-bg: linear-gradient(135deg, #134E5E 0%, #71B280 100%);
+        --day3-bg: linear-gradient(135deg, #DA4453 0%, #89216B 100%);
+        --day4-bg: linear-gradient(135deg, #FF416C 0%, #FF4B2B 100%);
+        --hotel-bg: linear-gradient(135deg, #4b79a1 0%, #283e51 100%);
+    }
+    
+    body { font-family: 'Segoe UI', 'PingFang TC', sans-serif; background: #f0f2f5; margin: 0; padding-bottom: 50px; overflow-x: hidden; }
+    
+    /* --- 🎆 煙火畫布 (透明) --- */
+    #fireworksCanvas {
+        position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+        z-index: 9999; pointer-events: none; display: none;
+    }
+
+    header { 
+        background-color: #800000; color: white; text-align: center; padding: 60px 15px 20px 15px; 
+        box-shadow: 0 4px 20px rgba(0,0,0,0.3); position: relative; z-index: 10; overflow: hidden; 
+    }
+    
+    header::before {
+        content: " "; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+        background-image: url('https://i.postimg.cc/6Qdpf51c/IMG-2318.png'); 
+        background-repeat: no-repeat; background-position: center bottom; background-size: cover; opacity: 0.5; z-index: -1; 
+    }
+
+    h1 { font-size: 2rem; margin: 0; letter-spacing: 3px; animation: super-glow 1.5s infinite ease-in-out; text-shadow: 0 2px 15px rgba(0,0,0,0.9); }
+    .title-wrapper { position: relative; display: inline-block; margin-bottom: 15px; z-index: 3; }
+    
+    .lantern { position: absolute; top: 50%; transform: translateY(-50%); font-size: 3.5rem; filter: drop-shadow(0 0 15px #ffd700); animation: lantern-bounce 2s ease-in-out infinite alternate; pointer-events: none; }
+    .lantern-left { left: -50px; }
+    .lantern-right { right: -50px; }
+
+    @keyframes lantern-bounce { from { transform: translateY(-55%) rotate(-5deg); } to { transform: translateY(-45%) rotate(5deg); } }
+    @keyframes super-glow { 0%, 100% { transform: scale(1); text-shadow: 0 0 10px #fff; } 50% { transform: scale(1.05); text-shadow: 0 0 25px #ffd700, 0 0 45px #ff4d4d; } }
+
+    .sub-title { font-size: 1.1rem; font-weight: bold; margin-bottom: 25px; position: relative; z-index: 2; text-shadow: 0 2px 8px rgba(0,0,0,1); display: inline-block; padding: 0 10px; white-space: nowrap; }
+    .header-road { width: 100%; height: 45px; position: relative; overflow: hidden; background: transparent; display: flex; align-items: center; border: none; z-index: 2; }
+    .car-team { position: absolute; font-size: 1.4rem; white-space: nowrap; animation: drive-reverse 7s linear infinite; }
+    @keyframes drive-reverse { from { right: -350px; } to { right: 100%; } }
+
+    .tab-nav {
+        position: sticky; top: 0; background: rgba(128, 0, 0, 0.95); backdrop-filter: blur(10px); 
+        z-index: 100; padding: 15px 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        display: flex; justify-content: space-evenly; border: none;
+    }
+
+    .nav-btn {
+        color: rgba(255, 255, 255, 0.85); background: transparent; border: 1px solid rgba(255, 255, 255, 0.2); 
+        padding: 8px 12px; border-radius: 25px; font-size: 0.9rem; font-weight: bold; cursor: pointer; 
+        transition: 0.3s; min-width: 80px; white-space: nowrap;
+    }
+
+    .nav-btn.active { background: #ffd700; color: #800000; border-color: #ffd700; transform: scale(1.05); box-shadow: 0 0 10px rgba(255, 215, 0, 0.5); }
+
+    .container { max-width: 900px; margin: 20px auto 0; padding: 0 15px; position: relative; z-index: 5; }
+    
+    /* --- ⏳ 倒數計時器 (精緻小巧版) --- */
+    .countdown-section {
+        background: linear-gradient(135deg, #b30000, #800000); 
+        border-radius: 12px; padding: 12px 10px; margin-bottom: 25px; 
+        text-align: center; border: 2px solid #ffd700;
+        box-shadow: 0 0 10px rgba(255, 215, 0, 0.5); 
+        position: relative; overflow: hidden;
+    }
+
+    @keyframes shine-sweep { 0% { left: -100%; } 20% { left: 100%; } 100% { left: 100%; } }
+    .countdown-section::after {
+        content: ""; position: absolute; top: 0; left: -100%; width: 50%; height: 100%;
+        background: linear-gradient(to right, transparent, rgba(255, 215, 0, 0.3), transparent);
+        transform: skewX(-25deg); animation: shine-sweep 4s infinite; pointer-events: none;
+    }
+
+    @keyframes title-pulse { 0% { transform: scale(1); } 50% { transform: scale(1.1); text-shadow: 0 0 15px #ffd700; } 100% { transform: scale(1); } }
+    .countdown-title {
+        color: #ffd700; font-size: 1.1rem; font-weight: bold; margin-bottom: 8px;
+        text-shadow: 0 2px 4px rgba(0,0,0,0.5); letter-spacing: 1px;
+        display: inline-block; animation: title-pulse 2s infinite ease-in-out;
+    }
+
+    .countdown-timer { display: flex; justify-content: center; gap: 8px; }
+    .timer-box {
+        background: rgba(0, 0, 0, 0.3); border: 1px solid rgba(255, 215, 0, 0.5);
+        border-radius: 6px; padding: 3px 8px; min-width: 45px;
+        display: flex; flex-direction: column; align-items: center;
+    }
+    .timer-num { font-size: 1.2rem; font-weight: 900; color: #fff; text-shadow: 0 0 8px rgba(255, 215, 0, 0.8); font-family: monospace; line-height: 1.2; }
+    .timer-label { font-size: 0.7rem; color: #ffd700; }
+
+    /* --- Day Structure --- */
+    .day-wrapper { display: none; animation: fadeIn 0.5s ease-in-out; }
+    .day-wrapper.active-day { display: block; }
+
+    .itinerary-block { 
+        border-radius: 20px; padding: 25px; color: white; 
+        box-shadow: 0 10px 20px rgba(0,0,0,0.15); 
+        text-shadow: 0 1px 3px rgba(0,0,0,0.3); margin-bottom: 25px;
+    }
+    
+    .bg-day1 { background: var(--day1-bg); }
+    .bg-day2 { background: var(--day2-bg); }
+    .bg-day3 { background: var(--day3-bg); }
+    .bg-day4 { background: var(--day4-bg); }
+    
+    .itinerary-block h2 { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin: 0 0 15px 0; }
+
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    
+    .spot-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 15px; margin-top: 20px; }
+    .card { background: rgba(255,255,255,0.15); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.2); border-radius: 12px; padding: 18px; transition: 0.3s; position: relative; }
+    .card strong { font-size: 1.2rem; display: block; margin-bottom: 8px; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,0.6); }
+
+    .slider-card { padding: 0 !important; overflow: hidden; }
+    .slider-wrapper { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none; height: 100%; min-height: 250px; }
+    .slider-wrapper::-webkit-scrollbar { display: none; }
+    .slide { flex: 0 0 100%; width: 100%; scroll-snap-align: start; box-sizing: border-box; position: relative; }
+    .text-slide { padding: 18px; position: relative; display: flex; flex-direction: column; }
+    .image-slide { background-size: cover; background-position: center; height: auto; min-height: 100%; }
+
+    .swipe-hint {
+        position: absolute; top: 12px; right: 12px;
+        background: rgba(0, 0, 0, 0.4); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+        border: 1px solid rgba(255, 215, 0, 0.5); color: #ffd700;
+        font-size: 0.75rem; padding: 4px 10px; border-radius: 20px; 
+        pointer-events: none; z-index: 10; box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        display: flex; align-items: center; gap: 5px;
+    }
+
+    .time { color: #ffd700; font-weight: 900; margin-bottom: 12px; font-size: 1.1rem; text-shadow: 1px 1px 2px rgba(0,0,0,0.5); }
+    .intro-title { font-size: 0.9rem; font-weight: bold; color: #ffeb3b; margin-top: 10px; border-left: 3px solid #ffeb3b; padding-left: 8px; text-shadow: 0 1px 2px rgba(0,0,0,0.5); }
+    .map-link { color: #fff; text-decoration: none; border-bottom: 1px dashed #ffd700; }
+    .map-link:hover { color: #ffd700; }
+    .info { font-size: 0.9rem; color: #eee; line-height: 1.6; margin-top: 4px; text-shadow: 0 1px 2px rgba(0,0,0,0.5); margin-bottom: 10px;}
+    
+    .departure-tag { 
+        background: rgba(0, 0, 0, 0.2); border: 1px solid #ffd700; color: #ffd700; padding: 4px 14px; border-radius: 20px; 
+        font-size: 0.9rem; box-shadow: 0 2px 8px rgba(0,0,0,0.15); text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
+    }
+    
+    /* --- 🏨 飯店/夜市區塊 --- */
+    .hotel-standalone {
+        background: var(--hotel-bg);
+        border-radius: 20px;
+        border: none; 
+        padding: 25px;
+        position: relative;
+        box-shadow: 0 15px 35px rgba(0,0,0,0.2); 
+        display: flex; flex-direction: column;
+        gap: 12px; margin-bottom: 20px;
+    }
+    
+    .hotel-header-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    
+    .hotel-label { 
+        font-size: 1.8rem; color: #ffd700; font-weight: 900; 
+        letter-spacing: 2px; text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        margin: 0; white-space: nowrap;
+    }
+    
+    @keyframes gold-flash {
+        0%, 100% { color: #ffd700; text-shadow: 0 0 5px #ffd700; }
+        50% { color: #fff; text-shadow: 0 0 20px #ffd700, 0 0 10px #ffcc00; }
+    }
+    .shimmer-title { animation: gold-flash 1.5s infinite alternate; }
+
+    .hotel-name-link { 
+        font-size: 1.1rem; color: #fff; font-weight: 800;
+        text-decoration: none; 
+        background: rgba(255, 255, 255, 0.15);
+        padding: 5px 12px; border-radius: 50px;
+        border: 1px solid rgba(255, 255, 255, 0.4); 
+        width: fit-content; transition: all 0.3s ease;
+        display: inline-flex; align-items: center; gap: 6px;
+    }
+    .hotel-name-link:hover { 
+        background: #ffd700; color: #800000; border-color: #ffd700;
+        transform: translateY(-2px); box-shadow: 0 0 15px rgba(255, 215, 0, 0.5); 
+    }
+    
+    /* 標準藝廊 (3張圖) */
+    .hotel-gallery { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 10px 0; width: 100%; }
+    .hotel-gallery img {
+        flex: 1 1 30%; max-width: calc(33.33% - 8px); height: 120px; object-fit: cover; border-radius: 10px;
+        border: 2px solid rgba(255,255,255,0.2); cursor: zoom-in; transition: 0.3s;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    }
+    .hotel-gallery img:hover { transform: scale(1.03); border-color: #ffd700; z-index: 2; position: relative; }
+
+    /* 雙圖藝廊 */
+    .gallery-2-cols img { flex: 1 1 45%; max-width: calc(50% - 6px); height: 150px; }
+
+    .hotel-badges { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 5px; }
+    .badge { 
+        font-size: 0.95rem; padding: 6px 14px; border-radius: 25px; 
+        background: rgba(255,255,255,0.15); color: #f0f0f0; border: 1px solid rgba(255,255,255,0.2);
+        display: flex; align-items: center; gap: 5px; 
+    }
+    .badge.highlight { 
+        background: rgba(255, 215, 0, 0.2); color: #ffd700; border-color: #ffd700; font-weight: bold; 
+        box-shadow: 0 0 10px rgba(255, 215, 0, 0.2);
+    }
+
+    .hotel-name-disabled {
+        font-size: 1.3rem; color: rgba(255,255,255,0.8); font-weight: 800;
+        padding: 8px 0; border: none; cursor: default;
+    }
+
+    .drive-zone { margin-top: auto; padding-top: 15px; border-top: 1px dashed rgba(255,255,255,0.3); text-align: center; }
+    
+    @keyframes btn-glow {
+        0%, 100% { box-shadow: 0 0 5px rgba(255, 215, 0, 0.3); border-color: rgba(255, 215, 0, 0.6); }
+        50% { box-shadow: 0 0 15px rgba(255, 215, 0, 0.8), 0 0 5px rgba(255, 255, 255, 0.5); border-color: #fff; }
+    }
+
+    .drive-btn {
+        background: transparent; border: 1px solid #ffd700; color: #ffd700; padding: 6px 16px; border-radius: 20px; font-size: 0.85rem;
+        cursor: pointer; transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 5px; font-weight: bold;
+        animation: btn-glow 2s infinite ease-in-out; 
+    }
+
+    .drive-btn:hover { background: #ffd700; color: #800000; box-shadow: 0 0 20px rgba(255, 215, 0, 0.6); animation: none; }
+
+    .drive-result {
+        display: none; margin-top: 10px; font-size: 0.95rem; color: #fff; font-weight: bold;
+        background: rgba(0,0,0,0.25); padding: 8px; border-radius: 8px; animation: slideDown 0.3s ease-out;
+    }
+
+    /* --- 🧧 求籤區塊 (半透明 + 緊湊) --- */
+    .fortune-section { text-align: center; margin-top: 10px; margin-bottom: 5px; }
+    
+    .fortune-btn {
+        background: linear-gradient(135deg, rgba(211, 47, 47, 0.55), rgba(183, 28, 28, 0.55));
+        backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+        color: #ffd700; font-size: 1.2rem; font-weight: bold; padding: 10px 28px;
+        border: 2px solid rgba(255, 215, 0, 0.8); border-radius: 50px; cursor: pointer;
+        box-shadow: 0 5px 15px rgba(211, 47, 47, 0.2);
+        transition: 0.3s; position: relative; overflow: hidden;
+    }
+    
+    .fortune-btn:hover { transform: scale(1.05); box-shadow: 0 0 20px rgba(255, 215, 0, 0.5); background: rgba(211, 47, 47, 0.7); }
+    .fortune-hint { font-size: 0.85rem; color: #666; margin-top: 5px; font-weight: bold; animation: float 2s infinite ease-in-out; }
+    @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+
+    /* --- 🃏 求籤彈出視窗 --- */
+    .fortune-modal {
+        display: none; position: fixed; z-index: 10001; left: 0; top: 0; width: 100%; height: 100%;
+        background-color: rgba(0, 0, 0, 0.7); justify-content: center; align-items: center; animation: fadeIn 0.3s;
+    }
+    
+    .fortune-box {
+        background: white; width: 90%; max-width: 400px; padding: 30px; border-radius: 20px;
+        text-align: center; position: relative; box-shadow: 0 0 30px rgba(255, 255, 255, 0.5);
+        border: 4px solid #ffd700; animation: popUp 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    
+    @keyframes popUp { from { transform: scale(0.5); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    
+    .close-fortune { position: absolute; top: 10px; right: 15px; font-size: 30px; cursor: pointer; color: #aaa; }
+    .close-fortune:hover { color: #d32f2f; }
+    
+    .fortune-result-title { color: #d32f2f; font-size: 1.5rem; margin-bottom: 20px; font-weight: 900; }
+    .fortune-text { font-size: 1.6rem; color: #333; font-weight: bold; line-height: 1.5; min-height: 80px; display: flex; align-items: center; justify-content: center; }
+
+    /* --- 🛠️ 功能三劍客 (水平分散 + 等寬) --- */
+    .func-btn-group {
+        display: flex; justify-content: space-between; gap: 10px; margin: 20px 0; width: 100%;
+        flex-wrap: wrap; 
+    }
+
+    .func-btn {
+        flex: 1; 
+        background: rgba(44, 62, 80, 0.5); 
+        backdrop-filter: blur(5px);
+        color: white; 
+        border: 1px solid rgba(255, 255, 255, 0.4);
+        padding: 12px 10px; border-radius: 12px;
+        font-size: 1rem; font-weight: bold; cursor: pointer;
+        transition: 0.3s; box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        display: flex; align-items: center; justify-content: center;
+        gap: 5px; min-width: 100px; 
+    }
+
+    .func-btn:hover {
+        background: rgba(44, 62, 80, 0.8);
+        transform: translateY(-3px); box-shadow: 0 8px 15px rgba(0,0,0,0.3);
+        border-color: #ffd700; color: #ffd700;
+    }
+
+    /* ℹ️ 資訊彈窗 (Auto Height) */
+    .info-modal {
+        display: none; position: fixed; z-index: 10002; left: 0; top: 0; width: 100%; height: 100%;
+        background-color: rgba(0,0,0,0.8); justify-content: center; align-items: center; animation: fadeIn 0.3s;
+    }
+
+    .info-modal-content {
+        background: white; 
+        width: 90%; max-width: 400px;
+        height: auto; 
+        max-height: 90vh; /* 防止超長內容溢出 */
+        overflow-y: auto; /* 超出可捲動 */
+        border-radius: 20px; padding: 25px;
+        text-align: center; position: relative;
+        box-shadow: 0 0 30px rgba(255, 255, 255, 0.3);
+        border: 3px solid #ffd700;
+        display: flex; flex-direction: column; align-items: center;
+    }
+
+    .info-title {
+        font-size: 1.5rem; font-weight: 900; color: #d32f2f; margin-bottom: 15px;
+        animation: blink 1.5s infinite; 
+    }
+
+    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.6; } }
+
+    .info-desc { font-size: 1rem; color: #333; line-height: 1.6; width: 100%; }
+
+    .close-info { position: absolute; top: 10px; right: 15px; font-size: 30px; cursor: pointer; color: #aaa; }
+    .close-info:hover { color: #d32f2f; }
+
+    /* 💰 費用表格樣式 */
+    .cost-table { width: 100%; border-collapse: collapse; margin-top: 10px; text-align: left; }
+    .cost-table th { background: #d32f2f; color: #fff; padding: 8px; font-size: 0.95rem; }
+    .cost-table td { padding: 8px; border-bottom: 1px solid #eee; font-size: 0.9rem; color: #444; }
+    .cost-table tr:nth-child(even) { background-color: #f9f9f9; }
+    .cost-table td:last-child { text-align: right; font-family: monospace; font-weight: bold; }
+
+    .total-cost-box { 
+        margin-top: 15px; padding: 10px; background: #fff8e1; 
+        border: 2px dashed #ffd700; border-radius: 8px; 
+        font-size: 1.2rem; font-weight: 900; color: #d32f2f; 
+    }
+
+    /* 📒 記帳本樣式 (升級版：區塊分隔 + 順序調整) */
+    .ledger-container { 
+        width: 100%; text-align: left; 
+        max-height: 60vh; overflow-y: auto; 
+        padding-right: 5px; 
+    }
+    
+    .ledger-total-display {
+        font-size: 1.2rem; font-weight: bold; color: #2c3e50; text-align: center;
+        padding: 12px; background: #ecf0f1; border-radius: 12px; margin-bottom: 20px;
+        border: 2px solid #bdc3c7; box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    }
+
+    .ledger-day-block {
+        background: #fdfdfd; 
+        border: 1px solid #eee;
+        border-radius: 15px;
+        padding: 15px;
+        margin-bottom: 25px; /* 加大間距 */
+        box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+    }
+
+    .ledger-day-header {
+        background: linear-gradient(135deg, #2c3e50, #4ca1af); 
+        color: white; padding: 10px; border-radius: 8px; 
+        margin-bottom: 10px; font-size: 1rem; font-weight: bold;
+        text-align: center; letter-spacing: 1px;
+    }
+
+    .ledger-row { display: flex; gap: 5px; margin-bottom: 10px; align-items: center; }
+    .ledger-input { padding: 8px; border: 1px solid #ccc; border-radius: 6px; font-size: 0.9rem; }
+    .w-30 { width: 30%; } .w-40 { width: 40%; } .w-20 { width: 20%; }
+    
+    .btn-del { 
+        color: #e74c3c; cursor: pointer; font-size: 1.2rem; font-weight: bold; padding: 5px; 
+        transition: 0.2s;
+    }
+    .btn-del:hover { transform: scale(1.2); }
+
+    .btn-add { 
+        width: 100%; padding: 10px; 
+        background: #27ae60; color: white; 
+        border: none; border-radius: 8px; 
+        cursor: pointer; font-weight: bold; margin-bottom: 10px; /* 放在輸入框上方 */
+        transition: 0.3s;
+    }
+    .btn-add:hover { background: #219150; box-shadow: 0 3px 8px rgba(39, 174, 96, 0.3); }
+
+    .daily-footer {
+        text-align: center; margin-top: 20px; margin-bottom: 30px; padding-top: 15px;
+        border-top: 2px dashed rgba(128, 0, 0, 0.1); 
+    }
+    
+    .footer-line-1 { font-size: 1.1rem; color: #555555; letter-spacing: 2px; margin-bottom: 10px; font-weight: 800; }
+
+    .footer-line-2 {
+        font-size: 1.3rem; color: #d32f2f; font-weight: 900;
+        text-shadow: 2px 2px 0px #ffd700, 0 0 10px rgba(211, 47, 47, 0.2); 
+        display: flex; justify-content: center; align-items: center; gap: 10px;
+    }
+    
+    @keyframes swing { 0% { transform: rotate(5deg); } 50% { transform: rotate(-5deg); } 100% { transform: rotate(5deg); } }
+    .footer-icon { display: inline-block; animation: swing 3s infinite ease-in-out; font-size: 1.4rem; }
+
+    /* Lightbox */
+    .lightbox {
+        display: none; position: fixed; z-index: 10000; padding-top: 50px; left: 0; top: 0; width: 100%; height: 100%;
+        background-color: rgba(0, 0, 0, 0.95); justify-content: center; align-items: center; animation: fadeIn 0.3s;
+    }
+    .lightbox-content {
+        margin: auto; display: block; max-width: 90%; max-height: 80vh; border-radius: 10px; border: 2px solid #ffd700;
+        box-shadow: 0 0 30px rgba(255, 215, 0, 0.3); object-fit: contain;
+    }
+    .close-lb { position: absolute; top: 20px; right: 35px; color: #f1f1f1; font-size: 40px; font-weight: bold; cursor: pointer; transition: 0.3s; }
+    .close-lb:hover { color: #ffd700; }
+
+    @keyframes slideDown { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+
+    @media (max-width: 768px) {
+        h1 { font-size: 1.4rem; }
+        .lantern { font-size: 2.2rem; }
+        .itinerary-block h2 { justify-content: flex-start; }
+        .sub-title { white-space: normal; padding: 0 5px; }
+        .hotel-gallery img { height: 80px; } 
+        .gallery-2-cols img { height: 120px; }
+        .footer-line-2 { font-size: 1.3rem; white-space: nowrap; }
+    }
+</style>
+</head>
+<body>
+
+<canvas id="fireworksCanvas"></canvas>
+
+<div id="fortuneModal" class="fortune-modal">
+    <div class="fortune-box">
+        <span class="close-fortune" onclick="closeFortune()">×</span>
+        <div class="fortune-result-title">✨ 2026 新春運勢 ✨</div>
+        <div id="fortuneResult" class="fortune-text"></div>
+    </div>
+</div>
+
+<div id="infoModal" class="info-modal">
+    <div class="info-modal-content">
+        <span class="close-info" onclick="closeInfoModal()">×</span>
+        <div id="infoModalTitle" class="info-title"></div>
+        <div id="infoModalDesc" class="info-desc"></div>
+    </div>
+</div>
+
+<header>
+    <div class="title-wrapper">
+        <div class="lantern lantern-left">🏮</div>
+        <h1>新春2026南部四日遊</h1>
+        <div class="lantern lantern-right">🏮</div>
+    </div>
+    <br>
+    <div class="sub-title">🧧 承載春節的喜慶，我們一起出發南台灣! 🧧</div>
+    <div class="header-road">
+        <div class="car-team">🚗🌟2️⃣0️⃣2️⃣6️⃣🎉🥳🙌🚗</div>
+    </div>
+</header>
+
+<nav class="tab-nav">
+    <button class="nav-btn active" onclick="switchDay('day1')">🧨 DAY 1</button>
+    <button class="nav-btn" onclick="switchDay('day2')">🧨 DAY 2</button>
+    <button class="nav-btn" onclick="switchDay('day3')">🧨 DAY 3</button>
+    <button class="nav-btn" onclick="switchDay('day4')">🧨 DAY 4</button>
+</nav>
+
+<div class="container">
+    
+    <div class="countdown-section">
+        <div class="countdown-title" id="countdownTitle">🎉 距離 DAY 1 開始倒數 🎉</div>
+        <div class="countdown-timer">
+            <div class="timer-box"><span id="d" class="timer-num">00</span><span class="timer-label">天</span></div>
+            <div class="timer-box"><span id="h" class="timer-num">00</span><span class="timer-label">時</span></div>
+            <div class="timer-box"><span id="m" class="timer-num">00</span><span class="timer-label">分</span></div>
+            <div class="timer-box"><span id="s" class="timer-num">00</span><span class="timer-label">秒</span></div>
+        </div>
+    </div>
+
+    <div id="day1" class="day-wrapper active-day">
+        <div class="itinerary-block bg-day1">
+            <h2>DAY1 👉🏻 2/26(四) <span class="departure-tag">🕒 08:00 出發</span></h2>
+            
+            <div class="spot-grid">
+                <div class="card slider-card">
+                    <div class="slider-wrapper">
+                        <div class="slide text-slide">
+                            <div class="swipe-hint">📸 左滑看照片</div>
+                            <div class="time">🕒 11:00 抵達</div>
+                            <strong>(1) <a href="https://maps.app.goo.gl/QNPUaVK8NgWQREvi9?g_st=ic" target="_blank" class="map-link">📍 十鼓文創園區</a></strong>
+                            <div class="intro-title">景點介紹</div>
+                            <p class="info">由日治時代百年糖廠改建，結合鼓樂表演、極限體驗（如煙囪滑梯）與工業廢墟美學，是文青與冒險愛好者的天堂。</p>
+                            
+                            <div class="drive-zone">
+                                <button class="drive-btn" onclick="toggleDrive(this)">🚗 下一站車程</button>
+                                <div class="drive-result">⬇️ 前往仁武烤鴨：約 48 分鐘</div>
+                            </div>
+                        </div>
+                        <div class="slide image-slide" style="background-image: url('https://i.postimg.cc/9X1Kq51F/IMG-2335.jpg');"></div>
+                    </div>
+                </div>
+
+                <div class="card slider-card">
+                    <div class="slider-wrapper">
+                        <div class="slide text-slide">
+                            <div class="swipe-hint">📸 左滑看照片 (共2張)</div>
+                            <div class="time">🕒 14:00 午餐</div>
+                            <strong>(2) <a href="https://maps.app.goo.gl/AmWkw8hkQSCBfnRM9?g_st=ic" target="_blank" class="map-link">📍 仁武烤鴨</a></strong>
+                            <div class="intro-title">景點介紹</div>
+                            <p class="info">高雄家喻戶曉的傳奇烤鴨，皮脆多汁、肉質軟嫩，搭配手工現作荷葉餅與特製甜麵醬，是排隊也要吃到的南部美味。</p>
+                            
+                            <div class="drive-zone">
+                                <button class="drive-btn" onclick="toggleDrive(this)">🚗 下一站車程</button>
+                                <div class="drive-result">⬇️ 前往鈴鹿賽道：約 21 分鐘</div>
+                            </div>
+                        </div>
+                        <div class="slide image-slide" style="background-image: url('https://i.postimg.cc/q7MjrzV5/IMG-2336.jpg');"></div>
+                        <div class="slide image-slide" style="background-image: url('https://i.postimg.cc/nr712mBb/IMG-2337.jpg');"></div>
+                    </div>
+                </div>
+
+                <div class="card slider-card">
+                    <div class="slider-wrapper">
+                        <div class="slide text-slide">
+                            <div class="swipe-hint">📸 左滑看照片</div>
+                            <div class="time">🕒 16:30 體驗</div>
+                            <strong>(3) <a href="https://maps.app.goo.gl/jMksJuRX1wjkcRGy6?g_st=ic" target="_blank" class="map-link">📍 鈴鹿賽道樂園</a></strong>
+                            <div class="intro-title">景點介紹</div>
+                            <p class="info">全台唯一日本授權的賽車主題樂園，提供專業卡丁車競速體驗與各式親子設施，讓你體驗風馳電掣的快感。</p>
+                            
+                            <div class="drive-zone">
+                                <button class="drive-btn" onclick="toggleDrive(this)">🚗 下一站車程</button>
+                                <div class="drive-result">⬇️ 前往河堤美學商旅：約 27 分鐘</div>
+                            </div>
+                        </div>
+                        <div class="slide image-slide" style="background-image: url('https://i.postimg.cc/PqRzkyMf/IMG-2338.jpg');"></div>
+                    </div>
+                </div>
+
+                <div class="card slider-card">
+                    <div class="slider-wrapper">
+                        <div class="slide text-slide">
+                            <div class="swipe-hint">📸 左滑看照片</div>
+                            <div class="time">🕒 19:30 晚餐</div>
+                            <strong>(4) <a href="https://maps.app.goo.gl/t9BRukCRgCv9UeuR9?g_st=ic" target="_blank" class="map-link">📍 瑞豐夜市</a></strong>
+                            <div class="intro-title">景點介紹</div>
+                            <p class="info">高雄最具代表性的夜市之一，攤位排列整齊且美食重複率低，無論是石板烤肉、天使雞排或特色調飲，樣樣都精彩。</p>
+                        </div>
+                        <div class="slide image-slide" style="background-image: url('https://i.postimg.cc/yNcQnwHv/IMG-2340.jpg');"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="hotel-standalone">
+            <div class="hotel-header-row">
+                <div class="hotel-label">飯店🏨</div>
+                <a href="https://maps.app.goo.gl/3surnSaDuyncr5H68?g_st=ic" target="_blank" class="hotel-name-link">
+                    📍 河堤美學商旅
+                </a>
+            </div>
+            
+            <div class="hotel-gallery">
+                <img src="https://i.postimg.cc/R0TPjyPX/IMG-2342.jpg" alt="飯店照片1" onclick="openLightbox(this.src)">
+                <img src="https://i.postimg.cc/Px3SqZnL/IMG-2343.webp" alt="飯店照片2" onclick="openLightbox(this.src)">
+                <img src="https://i.postimg.cc/br4LxhJb/IMG-2344.jpg" alt="飯店照片3" onclick="openLightbox(this.src)">
+            </div>
+
+            <div class="hotel-badges">
+                <span class="badge highlight">🌟 三星級住宿</span>
+                <span class="badge">🕒 入住：下午 03:00</span>
+                <span class="badge highlight">🍳 有早餐</span>
+                <span class="badge">🅿️ 停車位有限</span>
+            </div>
+        </div>
+
+        <div class="daily-footer">
+            <div class="footer-line-1">~ 2026南部四日遊 DAY 1 行程 ~</div>
+            <div class="footer-line-2">
+                <span class="footer-icon">🏮</span> 新年快樂 · 天天開心 · 恭喜發財 <span class="footer-icon">🏮</span>
+            </div>
+        </div>
+    </div>
+
+    <div id="day2" class="day-wrapper">
+        <div class="itinerary-block bg-day2">
+            <h2>DAY2 👉🏻 2/27(五)</h2>
+            <div class="spot-grid">
+                <div class="card slider-card">
+                    <div class="slider-wrapper">
+                        <div class="slide text-slide">
+                            <div class="swipe-hint">📸 左滑看照片 (共2張)</div>
+                            <div class="time">🕒 10:00 漫步</div>
+                            <strong>(1) <a href="https://maps.app.goo.gl/Z5k89Ew1yZvV4eiW7?g_st=ic" target="_blank" class="map-link">📍 澄清湖風景區</a></strong>
+                            <div class="intro-title">景點介紹</div>
+                            <p class="info">高雄著名的自然園區，擁有優美的湖光山色與指標性的九曲橋，適合早晨散步舒緩身心。</p>
+                            
+                            <div class="drive-zone">
+                                <button class="drive-btn" onclick="toggleDrive(this)">🚗 下一站車程</button>
+                                <div class="drive-result">⬇️ 前往岡山自製麵：約 30 分鐘</div>
+                            </div>
+                        </div>
+                        <div class="slide image-slide" style="background-image: url('https://i.postimg.cc/nzxYb9nd/IMG-2345.jpg');"></div>
+                        <div class="slide image-slide" style="background-image: url('https://i.postimg.cc/hvy9dCVn/IMG-2346.jpg');"></div>
+                    </div>
+                </div>
+
+                <div class="card slider-card">
+                    <div class="slider-wrapper">
+                        <div class="slide text-slide">
+                            <div class="swipe-hint">📸 左滑看照片 (共2張)</div>
+                            <div class="time">🕒 12:30 午餐</div>
+                            <strong>(2) <a href="https://maps.app.goo.gl/sqizGKXMp2RWVyAH9?g_st=ic" target="_blank" class="map-link">📍 岡山自製麵</a></strong>
+                            <div class="intro-title">景點介紹</div>
+                            <p class="info">隱藏在巷弄中的在地老店，以純手工製作的Q彈麵條與濃厚古早味湯頭聞名，是在地人的私房菜單。</p>
+                            
+                            <div class="drive-zone">
+                                <button class="drive-btn" onclick="toggleDrive(this)">🚗 下一站車程</button>
+                                <div class="drive-result">⬇️ 前往開心有機農場：約 30 分鐘</div>
+                            </div>
+                        </div>
+                        <div class="slide image-slide" style="background-image: url('https://i.postimg.cc/RhkZyKzk/IMG-2347.jpg');"></div>
+                        <div class="slide image-slide" style="background-image: url('https://i.postimg.cc/hPmjxyLX/IMG-2348.jpg');"></div>
+                    </div>
+                </div>
+
+                <div class="card slider-card">
+                    <div class="slider-wrapper">
+                        <div class="slide text-slide">
+                            <div class="swipe-hint">📸 左滑看照片 (共2張)</div>
+                            <div class="time">🕒 14:30 體驗</div>
+                            <strong>(3) <a href="https://maps.app.goo.gl/zKBKcPPFAeUf2RoN9?g_st=ic" target="_blank" class="map-link">📍 開心有機農場採草莓</a></strong>
+                            <div class="intro-title">景點介紹</div>
+                            <p class="info">台南少見的有機草莓園，讓遊客能親自體驗採摘樂趣，健康安心且果實碩大甜美。</p>
+                            
+                            <div class="drive-zone">
+                                <button class="drive-btn" onclick="toggleDrive(this)">🚗 下一站車程</button>
+                                <div class="drive-result">⬇️ 前往安平老街伴手禮：約 25 分鐘</div>
+                            </div>
+                        </div>
+                        <div class="slide image-slide" style="background-image: url('https://i.postimg.cc/KjSYstb6/IMG-2349.jpg');"></div>
+                        <div class="slide image-slide" style="background-image: url('https://i.postimg.cc/y6cx3pXh/IMG-2350.jpg');"></div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="time">🕒 16:30 逛街</div>
+                    <strong>(4) <a href="https://maps.app.goo.gl/vomhvUAPD68XwMCRA?g_st=ic" target="_blank" class="map-link">📍 府城伴手禮馬拉松</a></strong>
+                    <div class="intro-title">景點介紹</div>
+                    <p class="info">一次掃蕩神農街、國華街與安平老街，將紅磚布丁、永泰興蜜餞等經典台南味通通帶回家。</p>
+                    
+                    <div class="drive-zone">
+                        <button class="drive-btn" onclick="toggleDrive(this)">🚗 下一站車程</button>
+                        <div class="drive-result">⬇️ 前往飯店樸寓：約 20 分鐘</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="hotel-standalone">
+            <div class="hotel-header-row">
+                <div class="hotel-label">飯店🏨</div>
+                <a href="https://maps.app.goo.gl/Vo2y8w6CHF8yvtHY6?g_st=ic" target="_blank" class="hotel-name-link">
+                    📍 樸寓
+                </a>
+            </div>
+
+            <div class="hotel-gallery">
+                <img src="https://i.postimg.cc/LXfb3NPw/IMG_2365.jpg" alt="樸寓照片1" onclick="openLightbox(this.src)">
+                <img src="https://i.postimg.cc/85W0mtvq/IMG_2366.jpg" alt="樸寓照片2" onclick="openLightbox(this.src)">
+                <img src="https://i.postimg.cc/wvJGQ0J8/IMG_2367.jpg" alt="樸寓照片3" onclick="openLightbox(this.src)">
+            </div>
+
+            <div class="hotel-badges">
+                <span class="badge">🕒 入住：下午 03:00</span>
+                <span class="badge">🥪 無早餐</span>
+                <span class="badge">🛣️ 僅路邊停車</span>
+            </div>
+        </div>
+
+        <div class="hotel-standalone">
+            <div class="hotel-header-row">
+                <div class="hotel-label shimmer-title">夜市覓食GO 🌙</div>
+                <a href="https://maps.app.goo.gl/uQqTGGzRu52TBwPC8?g_st=ic" target="_blank" class="hotel-name-link">
+                    📍 台南花園夜市
+                </a>
+            </div>
+
+            <div class="hotel-gallery gallery-2-cols">
+                <img src="https://i.postimg.cc/T1nhGMD1/IMG_2368.jpg" alt="花園夜市照片1" onclick="openLightbox(this.src)">
+                <img src="https://i.postimg.cc/Gtv9rwyJ/IMG_2369.jpg" alt="花園夜市照片2" onclick="openLightbox(this.src)">
+            </div>
+
+            <div class="hotel-badges">
+                <span class="badge highlight">🍢 統大碳烤香雞排</span>
+                <span class="badge">🥔 延記臭豆腐</span>
+                <span class="badge highlight">🍗 二師兄古早味滷味</span>
+                <span class="badge">🍡 紅妃香腸大腸</span>
+            </div>
+        </div>
+
+        <div class="fortune-section">
+            <button class="fortune-btn" onclick="drawFortune()">🧧 新年求籤</button>
+            <div class="fortune-hint">👆 點擊運勢測試</div>
+        </div>
+
+        <div class="daily-footer">
+            <div class="footer-line-1">~ 2026南部四日遊 DAY 2 行程 ~</div>
+            <div class="footer-line-2">
+                <span class="footer-icon">🏮</span> 新年快樂 · 天天開心 · 恭喜發財 <span class="footer-icon">🏮</span>
+            </div>
+        </div>
+    </div>
+
+    <div id="day3" class="day-wrapper">
+        <div class="itinerary-block bg-day3">
+            <h2>DAY3 👉🏻 2/28(六)</h2>
+            <div class="spot-grid">
+                <div class="card slider-card">
+                    <div class="slider-wrapper">
+                        <div class="slide text-slide">
+                            <div class="swipe-hint">📸 左滑看照片</div>
+                            <div class="time">🕒 08:30 早餐</div>
+                            <strong>(1) <a href="https://maps.app.goo.gl/YNXFVgoTgMSkdexG7?g_st=ic" target="_blank" class="map-link">📍 阿堂鹹粥</a></strong>
+                            <div class="intro-title">景點介紹</div>
+                            <p class="info">台南鹹粥界的指標，選用新鮮虱目魚與米粒慢火熬煮，是開啟台南之旅最奢侈且飽足的早餐。</p>
+                            
+                            <div class="drive-zone">
+                                <button class="drive-btn" onclick="toggleDrive(this)">🚗 下一站車程</button>
+                                <div class="drive-result">⬇️ 前往四草綠色隧道：約 25 分鐘</div>
+                            </div>
+                        </div>
+                        <div class="slide image-slide" style="background-image: url('https://i.postimg.cc/4y5SHnCc/IMG-2370.jpg');"></div>
+                        <div class="slide image-slide" style="background-image: url('https://i.postimg.cc/05d3BX68/IMG-2371.jpg');"></div>
+                    </div>
+                </div>
+
+                <div class="card slider-card">
+                    <div class="slider-wrapper">
+                        <div class="slide text-slide">
+                            <div class="swipe-hint">📸 左滑看照片</div>
+                            <div class="time">🕒 10:00 遊船</div>
+                            <strong>(2) <a href="https://maps.app.goo.gl/MiM8b4uayovZVu298?g_st=ic" target="_blank" class="map-link">📍 四草綠色隧道</a></strong>
+                            <div class="intro-title">景點介紹</div>
+                            <p class="info">被譽為「台版亞馬遜」，搭乘竹筏穿梭在紅樹林組成的綠色隧道中，近距離觀察豐富的生態環境。</p>
+                            
+                            <div class="drive-zone">
+                                <button class="drive-btn" onclick="toggleDrive(this)">🚗 下一站車程</button>
+                                <div class="drive-result">⬇️ 前往閃動格子 台南中山店：約 30 分鐘</div>
+                            </div>
+                        </div>
+                        <div class="slide image-slide" style="background-image: url('https://i.postimg.cc/qRQs8KRf/IMG-2372.jpg');"></div>
+                        <div class="slide image-slide" style="background-image: url('https://i.postimg.cc/vBXrWnBQ/IMG-2373.jpg');"></div>
+                    </div>
+                </div>
+
+                <div class="card slider-card">
+                    <div class="slider-wrapper">
+                        <div class="slide text-slide">
+                            <div class="swipe-hint">📸 左滑看照片</div>
+                            <div class="time">🕒 12:00 預約</div>
+                            <strong>(3) <a href="https://maps.app.goo.gl/bGwzpuLjCj4g3Tkv7?g_st=ic" target="_blank" class="map-link">📍 閃動格子 台南中山店</a></strong>
+                            <div class="intro-title">景點介紹</div>
+                            <p class="info">最新科技體感互動遊戲，結合燈光與動作偵測，適合三五好友一起組隊挑戰，好玩又消暑。</p>
+                        </div>
+                        <div class="slide image-slide" style="background-image: url('https://i.postimg.cc/mkzPt115/IMG-2375.jpg');"></div>
+                        <div class="slide image-slide" style="background-image: url('https://i.postimg.cc/vTg4cxxJ/IMG-2376.jpg');"></div>
+                    </div>
+                </div>
+
+                <div class="card slider-card">
+                    <div class="slider-wrapper">
+                        <div class="slide text-slide">
+                            <div class="swipe-hint">📸 左滑看照片</div>
+                            <div class="time">🕒 19:00 震撼</div>
+                            <strong>(4) <a href="https://maps.app.goo.gl/JPYh73PDV4b4KwAk6?g_st=ic" target="_blank" class="map-link">📍 鹿耳門聖母廟煙火秀</a></strong>
+                            <div class="intro-title">景點介紹</div>
+                            <p class="info">新春限定的華麗高空煙火表演，搭配古色古香的廟宇建築，營造出既震撼又充滿年節氣氛的視覺盛宴。</p>
+                            
+                            <div class="drive-zone">
+                                <button class="drive-btn" onclick="toggleDrive(this)">🚗 下一站車程</button>
+                                <div class="drive-result">⬇️ 前往香湖國際大飯店：約 1 小時<br><span style="color:#ff4d4d; font-size:0.9em;">(⚠️ 預計嚴重塞車，車程無法估計)</span></div>
+                            </div>
+                        </div>
+                        <div class="slide image-slide" style="background-image: url('https://i.postimg.cc/436jVX9t/IMG-2377.jpg');"></div>
+                        <div class="slide image-slide" style="background-image: url('https://i.postimg.cc/g0V18GZ3/IMG-2378.jpg');"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="hotel-standalone">
+            <div class="hotel-header-row">
+                <div class="hotel-label">飯店🏨</div>
+                <a href="https://maps.app.goo.gl/epZPfALUN9hn74sE7?g_st=ic" target="_blank" class="hotel-name-link">
+                    📍 香湖國際大飯店
+                </a>
+            </div>
+            
+            <div class="hotel-gallery">
+                <img src="https://i.postimg.cc/pXBZfyGR/IMG_2379.jpg" alt="飯店照片1" onclick="openLightbox(this.src)">
+                <img src="https://i.postimg.cc/BQCgTtYv/IMG_2380.jpg" alt="飯店照片2" onclick="openLightbox(this.src)">
+                <img src="https://i.postimg.cc/8zPbtD9Q/IMG_2381.jpg" alt="飯店照片3" onclick="openLightbox(this.src)">
+            </div>
+
+            <div class="hotel-badges">
+                <span class="badge highlight">🌟 三星級飯店</span>
+                <span class="badge">🕒 入住：下午 04:00</span>
+                <span class="badge highlight">🅿️ 有停車場</span>
+                <span class="badge highlight">💡 附早餐</span>
+            </div>
+        </div>
+
+        <div class="daily-footer">
+            <div class="footer-line-1">~ 2026南部四日遊 DAY 3 行程 ~</div>
+            <div class="footer-line-2">
+                <span class="footer-icon">🏮</span> 新年快樂 · 天天開心 · 恭喜發財 <span class="footer-icon">🏮</span>
+            </div>
+        </div>
+    </div>
+    
+    <div id="day4" class="day-wrapper">
+        <div class="itinerary-block bg-day4">
+            <h2>DAY4 👉🏻 3/01(日)</h2>
+            <div class="spot-grid">
+                <div class="card">
+                    <div class="time">🕒 待定</div>
+                    <strong>👋 快樂賦歸</strong>
+                    <div class="intro-title">行程預告</div>
+                    <p class="info">整理行囊，帶著滿滿的回憶與伴手禮，準備返回溫暖的家。</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="func-btn-group">
+            <button class="func-btn" onclick="showRental()">
+                🚗 租車資訊
+            </button>
+            <button class="func-btn" onclick="showCost()">
+                💰 行程費用
+            </button>
+            <button class="func-btn" onclick="showLedger()">
+                📒 記帳功能
+            </button>
+        </div>
+
+        <div class="daily-footer">
+            <div class="footer-line-1">~ 2026南部四日遊 DAY 4 行程 ~</div>
+            <div class="footer-line-2">
+                <span class="footer-icon">🏮</span> 新年快樂 · 天天開心 · 恭喜發財 <span class="footer-icon">🏮</span>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <span class="close-lb">×</span>
+    <img class="lightbox-content" id="lightbox-img">
+</div>
+
+<script>
+    const canvas = document.getElementById('fireworksCanvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    let animationId;
+    let fireworksActive = false;
+    let fireworksTimeout;
+
+    function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    function random(min, max) { return Math.random() * (max - min) + min; }
+
+    class Particle {
+        constructor(x, y, color) {
+            this.x = x; this.y = y; this.color = color;
+            this.velocity = { x: random(-5, 5), y: random(-5, 5) };
+            this.alpha = 1; this.friction = 0.95; this.gravity = 0.05;
+        }
+        draw() {
+            ctx.save();
+            ctx.globalAlpha = this.alpha;
+            ctx.beginPath();
+            ctx.arc(this.x, this.y, 3, 0, Math.PI * 2, false);
+            ctx.fillStyle = this.color;
+            ctx.fill();
+            ctx.restore();
+        }
+        update() {
+            this.velocity.x *= this.friction;
+            this.velocity.y *= this.friction;
+            this.velocity.y += this.gravity;
+            this.x += this.velocity.x;
+            this.y += this.velocity.y;
+            this.alpha -= 0.01;
+        }
+    }
+
+    function createFirework() {
+        const x = random(50, canvas.width - 50);
+        const y = random(50, canvas.height / 2);
+        const colors = ['#ff0043', '#14fc56', '#1e90ff', '#ffeb3b', '#ffa500'];
+        const color = colors[Math.floor(Math.random() * colors.length)];
+        for (let i = 0; i < 30; i++) particles.push(new Particle(x, y, color));
+    }
+
+    function animateFireworks() {
+        if (!fireworksActive && particles.length === 0) {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            canvas.style.display = 'none';
+            return;
+        }
+        animationId = requestAnimationFrame(animateFireworks);
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        if (fireworksActive && Math.random() < 0.05) createFirework();
+        particles.forEach((particle, index) => {
+            if (particle.alpha > 0) { particle.update(); particle.draw(); } else { particles.splice(index, 1); }
+        });
+    }
+
+    function triggerFireworks() {
+        clearTimeout(fireworksTimeout);
+        fireworksActive = true;
+        canvas.style.display = 'block';
+        cancelAnimationFrame(animationId);
+        animateFireworks();
+        fireworksTimeout = setTimeout(() => { fireworksActive = false; }, 5000);
+    }
+
+    // --- ⏳ 智慧倒數計時功能 ---
+    const dayTargets = {
+        'day1': "2026-02-26T00:00:00",
+        'day2': "2026-02-27T00:00:00",
+        'day3': "2026-02-28T00:00:00",
+        'day4': "2026-03-01T00:00:00"
+    };
+    
+    let currentDayId = 'day1';
+
+    function updateCountdown() {
+        const targetStr = dayTargets[currentDayId] || dayTargets['day1'];
+        const targetDate = new Date(targetStr).getTime();
+        const now = new Date().getTime();
+        const distance = targetDate - now;
+
+        const dayNum = currentDayId.replace('day', ''); 
+        const titleText = `🎉 距離 DAY ${dayNum} 開始倒數 🎉`;
+        document.getElementById("countdownTitle").innerText = titleText;
+
+        if (distance < 0) {
+            document.querySelector(".countdown-timer").innerHTML = "<div class='timer-box' style='width:100%'><span class='timer-num'>HAVE FUN!</span></div>";
+            return;
+        }
+
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+        document.getElementById("d").innerText = days < 10 ? "0" + days : days;
+        document.getElementById("h").innerText = hours < 10 ? "0" + hours : hours;
+        document.getElementById("m").innerText = minutes < 10 ? "0" + minutes : minutes;
+        document.getElementById("s").innerText = seconds < 10 ? "0" + seconds : seconds;
+    }
+    
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    // --- 🧧 求籤邏輯 (新增趣味選項) ---
+    const fortunes = [
+        "大吉！今日是你的DAY 🎉",
+        "大凶！今日不宜喝全糖珍奶 🧋",
+        "中吉！朋友可能會請客 🍗",
+        "上上籤！怎麼吃都不會胖 🍰",
+        "神蹟！想吃的店剛好不用排隊 🍜",
+        "桃花旺！轉角遇到...可愛狗狗 🐶",
+        "注意！可能會被自己帥醒/美醒 🪞"
+    ];
+
+    function drawFortune() {
+        const result = fortunes[Math.floor(Math.random() * fortunes.length)];
+        document.getElementById('fortuneResult').innerText = result;
+        document.getElementById('fortuneModal').style.display = 'flex';
+    }
+
+    function closeFortune() {
+        document.getElementById('fortuneModal').style.display = 'none';
+    }
+
+    // --- ℹ️ 資訊彈窗邏輯 ---
+    function openInfoModal(title, desc) {
+        document.getElementById('infoModalTitle').innerText = title;
+        document.getElementById('infoModalDesc').innerHTML = desc;
+        document.getElementById('infoModal').style.display = 'flex';
+    }
+
+    function showRental() {
+        const html = `
+            <img src='https://i.postimg.cc/xTHK586J/IMG-2382.jpg' style='width:100%; border-radius:10px; margin-bottom:15px; box-shadow:0 2px 10px rgba(0,0,0,0.1);'>
+            <div style='text-align:left; font-size:1rem; line-height:1.8; color:#333; width:100%;'>
+                👉🏻 車輛名稱：<b>HONDA HRV</b><br>
+                👉🏻 2/25 18:00 取車<br>
+                      3/01 18:00 還車<br>
+                👉🏻 總金額 💰 <b>$6,700</b><br>
+                <div style='margin-top:15px; color:#d32f2f; font-weight:bold; border:2px dashed #d32f2f; padding:8px; text-align:center; border-radius:8px; background:#fff5f5;'>
+                    ⚠️ 當天請攜帶<br>身分證及汽車駕照正本 ⚠️
+                </div>
+            </div>
+        `;
+        openInfoModal('🚗 租車資訊', html);
+    }
+
+    function showCost() {
+        const html = `
+            <table class='cost-table'>
+                <tr><th>項目</th><th>費用</th></tr>
+                <tr><td>🚗 HONDA HRV 租車</td><td>$2,200</td></tr>
+                <tr><td>🥁 十鼓文創園區</td><td>$458</td></tr>
+                <tr><td>🏎️ 鈴鹿賽道樂園</td><td>$1,688</td></tr>
+                <tr><td>🏨 三晚飯店住宿</td><td>$4,100</td></tr>
+                <tr><td>🛶 四草綠色隧道</td><td>$200</td></tr>
+                <tr><td>⚡ 閃動格子體驗</td><td>$400</td></tr>
+            </table>
+            <div class='total-cost-box'>
+                總額：$9,046
+            </div>
+        `;
+        openInfoModal('💰 行程費用', html);
+    }
+
+    // --- 📒 記帳功能 (Local Storage) ---
+    // 資料結構： { day1: [], day2: [], day3: [], day4: [] }
+    let ledgerData = JSON.parse(localStorage.getItem('tripLedger')) || {
+        day1: [], day2: [], day3: [], day4: []
+    };
+
+    function saveLedger() {
+        localStorage.setItem('tripLedger', JSON.stringify(ledgerData));
+        calculateTotal();
+    }
+
+    function showLedger() {
+        let html = `
+            <div class="ledger-total-display">旅費總支出：<span id="ledgerTotalAmount" style="color:#d32f2f">$0</span></div>
+            <div class="ledger-container" id="ledgerList"></div>
+        `;
+        openInfoModal('📒 智慧記帳本', html);
+        renderLedgerRows();
+        calculateTotal();
+    }
+
+    function renderLedgerRows() {
+        const container = document.getElementById('ledgerList');
+        if (!container) return;
+        container.innerHTML = '';
+
+        const days = ['day1', 'day2', 'day3', 'day4'];
+        const dayNames = ['DAY 1 (2/26)', 'DAY 2 (2/27)', 'DAY 3 (2/28)', 'DAY 4 (3/01)'];
+
+        days.forEach((day, index) => {
+            // Day Wrapper (卡片區塊)
+            const dayBlock = document.createElement('div');
+            dayBlock.className = 'ledger-day-block';
+
+            // Day Header
+            const header = document.createElement('div');
+            header.className = 'ledger-day-header';
+            header.innerText = dayNames[index];
+            dayBlock.appendChild(header);
+
+            // Add Button (Placed AFTER header, BEFORE rows)
+            const addBtn = document.createElement('button');
+            addBtn.className = 'btn-add';
+            addBtn.innerText = '+ 新增一筆';
+            addBtn.onclick = () => { addEntry(day); };
+            dayBlock.appendChild(addBtn);
+
+            // Rows (Appended after button)
+            ledgerData[day].forEach((item, itemIndex) => {
+                createRowElement(day, itemIndex, item, dayBlock);
+            });
+
+            container.appendChild(dayBlock);
+        });
+    }
+
+    function createRowElement(day, index, item, container) {
+        const row = document.createElement('div');
+        row.className = 'ledger-row';
+
+        // Select
+        const select = document.createElement('select');
+        select.className = 'ledger-input w-30';
+        const options = ['早餐', '午餐', '晚餐', '點心', '伴手禮', '汽車加油', '停車費', '門票', '其他支出'];
+        options.forEach(opt => {
+            const el = document.createElement('option');
+            el.value = opt;
+            el.innerText = opt;
+            if (opt === item.category) el.selected = true;
+            select.appendChild(el);
+        });
+        select.onchange = (e) => { ledgerData[day][index].category = e.target.value; saveLedger(); };
+
+        // Note Input
+        const noteInput = document.createElement('input');
+        noteInput.type = 'text';
+        noteInput.className = 'ledger-input w-40';
+        noteInput.placeholder = '品項';
+        noteInput.value = item.note || '';
+        noteInput.oninput = (e) => { ledgerData[day][index].note = e.target.value; saveLedger(); };
+
+        // Amount Input
+        const amountInput = document.createElement('input');
+        amountInput.type = 'tel'; // 數字鍵盤
+        amountInput.className = 'ledger-input w-20';
+        amountInput.placeholder = '$';
+        amountInput.value = item.amount || '';
+        amountInput.oninput = (e) => { ledgerData[day][index].amount = e.target.value; saveLedger(); calculateTotal(); };
+
+        // Delete
+        const delBtn = document.createElement('span');
+        delBtn.className = 'btn-del';
+        delBtn.innerHTML = '🗑';
+        delBtn.onclick = () => { deleteEntry(day, index); };
+
+        row.appendChild(select);
+        row.appendChild(noteInput);
+        row.appendChild(amountInput);
+        row.appendChild(delBtn);
+        
+        container.appendChild(row);
+    }
+
+    function addEntry(day) {
+        ledgerData[day].push({ category: '早餐', note: '', amount: '' });
+        saveLedger();
+        renderLedgerRows();
+    }
+
+    function deleteEntry(day, index) {
+        ledgerData[day].splice(index, 1);
+        saveLedger();
+        renderLedgerRows();
+    }
+
+    function calculateTotal() {
+        let total = 0;
+        Object.values(ledgerData).forEach(dayItems => {
+            dayItems.forEach(item => {
+                total += Number(item.amount) || 0;
+            });
+        });
+        const display = document.getElementById('ledgerTotalAmount');
+        if (display) display.innerText = '$' + total.toLocaleString();
+    }
+
+    function closeInfoModal() {
+        document.getElementById('infoModal').style.display = 'none';
+    }
+
+    function switchDay(dayId) {
+        const allWrappers = document.querySelectorAll('.day-wrapper');
+        allWrappers.forEach(wrapper => wrapper.classList.remove('active-day'));
+        
+        const targetWrapper = document.getElementById(dayId);
+        if (targetWrapper) {
+            targetWrapper.classList.add('active-day');
+            window.scrollTo({ top: document.querySelector('.tab-nav').offsetTop, behavior: 'smooth' });
+        }
+        
+        const allBtns = document.querySelectorAll('.nav-btn');
+        allBtns.forEach(btn => btn.classList.remove('active'));
+        
+        const dayNumber = dayId.replace('day', '');
+        allBtns[dayNumber - 1].classList.add('active');
+        
+        currentDayId = dayId;
+        updateCountdown();
+        triggerFireworks();
+    }
+
+    function toggleDrive(btn) {
+        const resultDiv = btn.nextElementSibling;
+        if (resultDiv.style.display === "block") {
+            resultDiv.style.display = "none";
+            btn.innerHTML = "🚗 下一站車程";
+            btn.style.background = "transparent"; btn.style.color = "#ffd700";
+            btn.style.animation = "btn-glow 2s infinite ease-in-out"; btn.style.boxShadow = "none";
+        } else {
+            resultDiv.style.display = "block";
+            btn.innerHTML = "👆 收起資訊";
+            btn.style.background = "rgba(255, 215, 0, 0.2)"; btn.style.animation = "none"; 
+            btn.style.boxShadow = "0 0 10px rgba(255, 215, 0, 0.4)";
+        }
+    }
+
+    function openLightbox(src) {
+        document.getElementById('lightbox').style.display = "flex";
+        document.getElementById('lightbox-img').src = src;
+    }
+    function closeLightbox() {
+        document.getElementById('lightbox').style.display = "none";
+    }
+</script>
+
+</body>
+</html>
